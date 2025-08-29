@@ -1,19 +1,20 @@
 import e from "express";
 import { IStudent, StudentRepoType } from "../type/studentType";
+import studentModel from "../model/studentMode";
 
-export const admitStudentService = async function(firstName: string, lastName: string, matricNum: string,
-     gender: string, studentLevel: number, studentImage: string,respository:StudentRepoType){
+export const admitStudentService = async function(firstName: string, lastName: string, matricNum: 
+                    number, gender: string, studentLevel: number, 
+                    studentImage: string, respository: StudentRepoType){
         try {
-             const admittedStudent = await respository.admitStudent(firstName,lastName,matricNum,
-                gender,studentLevel,studentImage);
-       return admittedStudent;
-            
-        } catch (error:any) {
-            return {message: "Something went wrong "} 
+            const admittedStudent = await respository.admitStudent(firstName,lastName,matricNum,
+            gender,studentLevel,studentImage);
+            return admittedStudent;
+        }catch (error:any) {
+            return {message:error.message} 
         }
 }
 
-export const getStudentDetailService = async function(matricNum:string,repository:StudentRepoType){
+export const getStudentDetailService = async function(matricNum:number,repository:StudentRepoType){
     try {
        const studentDetails = await repository.studentDetails(matricNum);
        return studentDetails;
@@ -32,7 +33,7 @@ export const allStudentService = async function(repository:StudentRepoType){
     }
 }
 
-export const updateStudentService = async function(matricNum:string,update:IStudent,repository:StudentRepoType){
+export const updateStudentService = async function(matricNum:number,update:IStudent,repository:StudentRepoType){
 
 try {
         const updatedStudent = await repository.upDateStudent(matricNum,{...update});
@@ -42,7 +43,7 @@ try {
     }
 }
 
-export const expellStudentService = async function(matricNum:string,respository:StudentRepoType){
+export const expellStudentService = async function(matricNum:number,respository:StudentRepoType){
     try {
        const expelledStudent = await respository.expellStudent(matricNum);
        return expelledStudent

@@ -1,0 +1,42 @@
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 20px;
+}
+body{
+    background-color: rgb(0, 0, 95);
+}
+.form{
+    text-align: center;
+    margin-top: 60px;
+    color: white;
+}
+.formOne{
+    text-align: center;
+    margin-top: 30px;
+    
+}
+.headingOne{
+    margin-bottom: 20px;
+}
+.hidden{
+    display: none;
+}
+.messageComp{
+    text-align: center;
+    margin-top: 90px;
+}
+.errorComp{
+    text-align: center;
+    margin-top: 90px;
+}
+.processingComp{
+    text-align: center;
+    margin-top: 90px;
+}
+.formBackGround{
+    background-color: blue;
+}

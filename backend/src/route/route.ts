@@ -1,25 +1,25 @@
 
 import express from "express"
 import { admitStudentController, allStudentsController, expellStudentController, studentDetailsController, updateStudentController } from "../controller/studentController";
-import multer from "multer";
+//import multer from "multer";
 
 
-const storage = multer.diskStorage({
-    destination: function(req,file,cb){
-        cb(null,'./uploads');
-    },
-    filename:function(req,file,cb){
-        cb(null, file.originalname)
-    }
-})
+// const storage = multer.diskStorage({
+//     destination: function(req,file,cb){
+//         cb(null,'./uploads');
+//     },
+//     filename:function(req,file,cb){
+//         cb(null, file.originalname)
+//     }
+// })
 
-const upload = multer({storage:storage});
+//const upload = multer({storage:storage});
 
 
 const route = express.Router();
 
 //Admit a student
-route.post("/student", upload.single("studentImage"), admitStudentController);
+route.post("/student",admitStudentController);
 
 //get a student details 
 route.get("/studentDetails/:matricNum",studentDetailsController);

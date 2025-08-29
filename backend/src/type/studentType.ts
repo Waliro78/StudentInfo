@@ -3,7 +3,7 @@
 export interface IStudent{
     firstName:string,
     lastName:string,
-    matricNum:string,
+    matricNum:number,
     gender:string,
     studentLevel:number,
     studentImage:string
@@ -18,17 +18,17 @@ export interface AllStudentResponse{
     data:IStudent[] | null
 }
 
-type AdmitStudent=(firstName:string,lastName:string,matricNum:string,
+type AdmitStudent=(firstName:string,lastName:string,matricNum:number,
     gender:string,studentLevel:number,studentImage:string
 )=>Promise<StudentResponse>;
 
-type StudentDetails = (matricNum:string)=>Promise<StudentResponse>;
+type StudentDetails = (matricNum:number)=>Promise<StudentResponse>;
 
 type AllStudents=()=>Promise<AllStudentResponse>;
 
-type UpdateStudent=(matricNum:string,update:IStudent)=>Promise<StudentResponse>;
+type UpdateStudent=(matricNum:number,update:IStudent)=>Promise<StudentResponse>;
 
-type ExpellStudent=(matricNum:string)=>Promise<StudentResponse>
+type ExpellStudent=(matricNum:number)=>Promise<StudentResponse>
 
 
 export type StudentRepoType={
